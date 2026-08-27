@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Формулы 7–9 класс · справочник с разбором</title>
+<meta name="description" content="Справочник формул по алгебре, геометрии и физике для 7, 8 и 9 классов с объяснением и примерами решения.">
+
+<!-- Красивый набор формул (если интернета нет — формулы останутся читаемыми как текст) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1e222b; --line:#2a2f3a;
+    --tx:#e8ecf4; --tx2:#9aa4b8; --acc:#6ea8fe; --ok:#3ddc97; --warn:#ffcc66;
+    --r:14px;
+  }
+  [data-theme="light"]{
+    --bg:#f6f7fb; --card:#fff; --card2:#f0f2f7; --line:#e2e6ef;
+    --tx:#15181f; --tx2:#5d6577; --acc:#2563eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .wrap{max-width:1080px;margin:0 auto;padding:14px 18px}
+  h1{margin:0 0 2px;font-size:20px;letter-spacing:.2px}
+  .sub{color:var(--tx2);font-size:13px;margin-bottom:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=search]{flex:1 1 240px;min-width:200px;background:var(--card);color:var(--tx);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;outline:none}
+  input[type=search]:focus{border-color:var(--acc)}
+  .chip{cursor:pointer;user-select:none;border:1px solid var(--line);background:var(--card);
+    color:var(--tx2);padding:6px 11px;border-radius:999px;font-size:13px}
+  .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#0b1020;font-weight:600}
+  .btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx2);
+    padding:6px 11px;border-radius:10px;font-size:13px}
+  main{max-width:1080px;margin:0 auto;padding:18px}
+  .stats{color:var(--tx2);font-size:13px;margin:4px 0 14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;
+    display:flex;flex-direction:column;gap:9px}
+  .card.done{border-color:var(--ok)}
+  .tagline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--tx2);
+    border:1px solid var(--line)}
+  .tag.g{color:var(--acc)}
+  h3{margin:0;font-size:16px;font-weight:650}
+  .formula{background:var(--card2);border:1px dashed var(--line);border-radius:10px;
+    padding:12px 10px;text-align:center;overflow-x:auto;font-size:17px}
+  .formula.raw{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;text-align:left}
+  .explain{color:var(--tx);font-size:14.5px;margin:0}
+  details{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+  summary{cursor:pointer;font-size:13.5px;color:var(--acc);font-weight:600}
+  details p{margin:8px 0 2px;font-size:14px}
+  details b{color:var(--warn)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
+  .mark{cursor:pointer;font-size:12.5px;color:var(--tx2);background:transparent;border:1px solid var(--line);
+    padding:5px 9px;border-radius:8px}
+  .mark.on{color:var(--ok);border-color:var(--ok)}
+  .empty{color:var(--tx2);text-align:center;padding:50px 0}
+  footer{max-width:1080px;margin:0 auto;padding:24px 18px 50px;color:var(--tx2);font-size:13px;
+    border-top:1px solid var(--line)}
+  @media print{header,.mark,footer{display:none}.grid{grid-template-columns:1fr 1fr}details[open]{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>📐 Формулы 7–9 класс</h1>
+    <div class="sub">Алгебра · Геометрия · Физика — с разбором «что это значит» и примером решения</div>
+    <div class="row">
+      <input id="q" type="search" placeholder="Поиск: дискриминант, Пифагор, плотность, прогрессия…">
+      <button class="btn" id="theme">🌗 Тема</button>
+      <button class="btn" onclick="window.print()">🖨 Шпаргалка</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="chip" data-f="grade" data-v="7" aria-pressed="false">7 класс</span>
+      <span class="chip" data-f="grade" data-v="8" aria-pressed="false">8 класс</span>
+      <span class="chip" data-f="grade" data-v="9" aria-pressed="false">9 класс</span>
+      <span style="width:10px"></span>
+      <span class="chip" data-f="subject" data-v="Алгебра" aria-pressed="false">Алгебра</span>
+      <span class="chip" data-f="subject" data-v="Геометрия" aria-pressed="false">Геометрия</span>
+      <span class="chip" data-f="subject" data-v="Физика" aria-pressed="false">Физика</span>
+      <span style="width:10px"></span>
+      <span class="chip" id="onlyNew" aria-pressed="false">Только неизученные</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Ничего не найдено — попробуйте другое слово.</div>
+</main>
+
+<footer>
+  Прогресс («изучено») сохраняется в этом браузере. Данные лежат в массиве <code>DATA</code> внутри файла —
+  добавляйте формулы по образцу, ничего пересобирать не нужно.
+</footer>
+
+<script>
+const r = String.raw;   // чтобы писать \frac без двойных слэшей
+
+/* ====================== КОНТЕНТ ======================
+   Поля: g — класс, s — предмет, t — название, f — формула (LaTeX),
+   e — разбор, ex — пример {q: задача, a: решение}                     */
+const DATA = [
+
+/* ---------- АЛГЕБРА 7 ---------- */
+{g:7,s:"Алгебра",t:"Квадрат суммы",f:r`(a+b)^2=a^2+2ab+b^2`,
+ e:"Квадрат суммы = квадрат первого + двойное произведение + квадрат второго. Главная ошибка — забыть средний член 2ab.",
+ ex:{q:"(x+3)²",a:"x² + 2·x·3 + 3² = <b>x² + 6x + 9</b>"}},
+{g:7,s:"Алгебра",t:"Квадрат разности",f:r`(a-b)^2=a^2-2ab+b^2`,
+ e:"То же самое, но средний член с минусом. Крайние члены всегда положительны (квадрат).",
+ ex:{q:"(2y−5)²",a:"(2y)² − 2·2y·5 + 25 = <b>4y² − 20y + 25</b>"}},
+{g:7,s:"Алгебра",t:"Разность квадратов",f:r`a^2-b^2=(a-b)(a+b)`,
+ e:"Самая полезная формула для разложения на множители и быстрого счёта. Разности квадратов раскладываются, суммы — нет.",
+ ex:{q:"49·51",a:"(50−1)(50+1) = 50² − 1 = <b>2499</b>"}},
+{g:7,s:"Алгебра",t:"Куб суммы и разности",f:r`(a\pm b)^3=a^3\pm3a^2b+3ab^2\pm b^3`,
+ e:"Коэффициенты 1-3-3-1. У разности знаки чередуются: +, −, +, −.",
+ ex:{q:"(x−1)³",a:"x³ − 3x² + 3x − 1"}},
+{g:7,s:"Алгебра",t:"Сумма и разность кубов",f:r`a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)`,
+ e:"«Неполный квадрат» во второй скобке: знак у ab всегда противоположен знаку в первой скобке.",
+ ex:{q:"x³ − 8",a:"(x − 2)(x² + 2x + 4)"}},
+{g:7,s:"Алгебра",t:"Свойства степеней",f:r`a^m a^n=a^{m+n};\quad \frac{a^m}{a^n}=a^{m-n};\quad (a^m)^n=a^{mn}`,
+ e:"Умножаем — складываем показатели, делим — вычитаем, возводим в степень — умножаем. Также a⁰ = 1 и a⁻ⁿ = 1/aⁿ.",
+ ex:{q:"x⁵·x³ : x⁶",a:"x⁸ : x⁶ = <b>x²</b>"}},
+{g:7,s:"Алгебра",t:"Линейная функция",f:r`y=kx+b`,
+ e:"График — прямая. k — наклон (k>0 — растёт, k<0 — убывает), b — точка пересечения с осью Oy. Достаточно двух точек, чтобы построить.",
+ ex:{q:"Где y = 2x − 4 пересекает оси?",a:"Oy: x=0 → y=−4. Ox: y=0 → x=2"}},
+{g:7,s:"Алгебра",t:"Угловой коэффициент по двум точкам",f:r`k=\frac{y_2-y_1}{x_2-x_1}`,
+ e:"Насколько поднимается прямая при сдвиге на 1 вправо. Если k одинаковы — прямые параллельны.",
+ ex:{q:"A(1;2), B(3;8)",a:"k = (8−2)/(3−1) = <b>3</b>"}},
+
+/* ---------- АЛГЕБРА 8 ---------- */
+{g:8,s:"Алгебра",t:"Дискриминант",f:r`D=b^2-4ac`,
+ e:"Определяет число корней: D>0 — два корня, D=0 — один, D<0 — корней нет. Считается до формулы корней.",
+ ex:{q:"x² − 5x + 6 = 0",a:"D = 25 − 24 = 1 > 0 → два корня"}},
+{g:8,s:"Алгебра",t:"Корни квадратного уравнения",f:r`x_{1,2}=\frac{-b\pm\sqrt{D}}{2a}`,
+ e:"Работает всегда при D ≥ 0. Следите за знаком b: он берётся с противоположным знаком.",
+ ex:{q:"x² − 5x + 6 = 0",a:"x = (5 ± 1)/2 → <b>x₁=3, x₂=2</b>"}},
+{g:8,s:"Алгебра",t:"Теорема Виета",f:r`x_1+x_2=-\frac{b}{a},\quad x_1x_2=\frac{c}{a}`,
+ e:"Для приведённого уравнения x²+px+q=0: сумма = −p, произведение = q. Быстро угадывает целые корни без дискриминанта.",
+ ex:{q:"x² + x − 12 = 0",a:"Сумма −1, произведение −12 → <b>3 и −4</b>"}},
+{g:8,s:"Алгебра",t:"Вершина параболы",f:r`x_0=-\frac{b}{2a},\quad y_0=y(x_0)`,
+ e:"Ось симметрии проходит через x₀. При a>0 ветви вверх (минимум), при a<0 — вниз (максимум).",
+ ex:{q:"y = x² − 6x + 5",a:"x₀ = 3, y₀ = 9−18+5 = −4 → вершина (3; −4)"}},
+{g:8,s:"Алгебра",t:"Свойства квадратного корня",f:r`\sqrt{ab}=\sqrt a\sqrt b,\quad \sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b},\quad \sqrt{a^2}=|a|`,
+ e:"Корень «разбивается» по умножению и делению, но НЕ по сложению: √(a+b) ≠ √a+√b.",
+ ex:{q:"√72",a:"√(36·2) = <b>6√2</b>"}},
+{g:8,s:"Алгебра",t:"Простейшее уравнение x²=a",f:r`x^2=a\Rightarrow x=\pm\sqrt a\ (a\ge 0)`,
+ e:"Два корня, а не один! При a<0 решений нет.",
+ ex:{q:"(x−1)² = 9",a:"x−1 = ±3 → x = 4 или x = −2"}},
+{g:8,s:"Алгебра",t:"Основное свойство пропорции",f:r`\frac ab=\frac cd\Leftrightarrow ad=bc`,
+ e:"Крест-накрест. Основа решения задач на проценты, масштаб и подобие.",
+ ex:{q:"x/4 = 15/6",a:"6x = 60 → x = 10"}},
+{g:8,s:"Алгебра",t:"Действия с дробями",f:r`\frac ab\pm\frac cd=\frac{ad\pm bc}{bd},\quad \frac ab\cdot\frac cd=\frac{ac}{bd},\quad \frac ab:\frac cd=\frac{ad}{bc}`,
+ e:"Складываем через общий знаменатель, делим — умножением на «перевёрнутую». Не забывать ОДЗ: знаменатель ≠ 0.",
+ ex:{q:"1/x + 1/(x+1)",a:"(2x+1)/(x(x+1)), x ≠ 0, x ≠ −1"}},
+{g:8,s:"Алгебра",t:"Обратная пропорциональность",f:r`y=\frac kx`,
+ e:"График — гипербола в двух четвертях (k>0 — I и III). x = 0 недопустим.",
+ ex:{q:"y = 6/x, найти y при x = −3",a:"y = −2"}},
+{g:8,s:"Алгебра",t:"Стандартный вид числа",f:r`a\cdot 10^n,\ 1\le a<10`,
+ e:"Запятую сдвигаем к первой значащей цифре; вправо — показатель отрицательный.",
+ ex:{q:"0,00042",a:"4,2 · 10⁻⁴"}},
+
+/* ---------- АЛГЕБРА 9 ---------- */
+{g:9,s:"Алгебра",t:"Арифметическая прогрессия: n-й член",f:r`a_n=a_1+(n-1)d`,
+ e:"d — разность (постоянная добавка). Проверка: d = aₙ₊₁ − aₙ одинаково для всех n.",
+ ex:{q:"a₁=5, d=3, найти a₁₀",a:"5 + 9·3 = <b>32</b>"}},
+{g:9,s:"Алгебра",t:"Сумма арифметической прогрессии",f:r`S_n=\frac{(a_1+a_n)n}{2}=\frac{(2a_1+(n-1)d)n}{2}`,
+ e:"Первая формула — когда известен последний член, вторая — когда известна разность.",
+ ex:{q:"1+2+…+100",a:"(1+100)·100/2 = <b>5050</b>"}},
+{g:9,s:"Алгебра",t:"Геометрическая прогрессия: n-й член",f:r`b_n=b_1q^{\,n-1}`,
+ e:"q — знаменатель, множитель. Проверка: q = bₙ₊₁ / bₙ.",
+ ex:{q:"b₁=2, q=3, найти b₅",a:"2·3⁴ = <b>162</b>"}},
+{g:9,s:"Алгебра",t:"Сумма геометрической прогрессии",f:r`S_n=\frac{b_1(q^n-1)}{q-1},\quad q\ne1`,
+ e:"При |q|<1 и бесконечном числе членов сумма конечна: S = b₁/(1−q).",
+ ex:{q:"2+4+8+…+64",a:"2(2⁶−1)/1 = <b>126</b>"}},
+{g:9,s:"Алгебра",t:"Бесконечная сумма при |q|<1",f:r`S=\frac{b_1}{1-q}`,
+ e:"Так переводят бесконечную периодическую дробь в обычную.",
+ ex:{q:"0,333… = 3/10 + 3/100 + …",a:"(3/10)/(1−1/10) = <b>1/3</b>"}},
+{g:9,s:"Алгебра",t:"Квадратные неравенства",f:r`ax^2+bx+c>0`,
+ e:"Находим корни, рисуем параболу. При a>0 знак «+» вне корней, «−» между корнями. Метод интервалов надёжнее памяти.",
+ ex:{q:"x² − 5x + 6 < 0",a:"Корни 2 и 3 → <b>x ∈ (2; 3)</b>"}},
+{g:9,s:"Алгебра",t:"Основное тригонометрическое тождество",f:r`\sin^2\alpha+\cos^2\alpha=1`,
+ e:"Следствие теоремы Пифагора в единичной окружности. Позволяет найти косинус по синусу (со знаком по четверти).",
+ ex:{q:"sin α = 0,6, α — острый",a:"cos α = √(1−0,36) = <b>0,8</b>"}},
+{g:9,s:"Алгебра",t:"Тангенс и котангенс",f:r`\tan\alpha=\frac{\sin\alpha}{\cos\alpha},\quad \cot\alpha=\frac{1}{\tan\alpha}`,
+ e:"tan не существует при cos α = 0 (90°, 270°). В прямоугольном треугольнике tan = противолежащий / прилежащий.",
+ ex:{q:"tan 45°",a:"sin45/cos45 = 1"}},
+{g:9,s:"Алгебра",t:"Расстояние между точками",f:r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`,
+ e:"Пифагор в координатах: катеты — разности координат.",
+ ex:{q:"A(1;2), B(4;6)",a:"√(9+16) = <b>5</b>"}},
+{g:9,s:"Алгебра",t:"Середина отрезка",f:r`M\left(\frac{x_1+x_2}{2};\frac{y_1+y_2}{2}\right)`,
+ e:"Среднее арифметическое координат концов.",
+ ex:{q:"A(−2;3), B(4;1)",a:"M(1; 2)"}},
+
+/* ---------- ГЕОМЕТРИЯ 7 ---------- */
+{g:7,s:"Геометрия",t:"Сумма углов треугольника",f:r`\alpha+\beta+\gamma=180^\circ`,
+ e:"Отсюда: в прямоугольном треугольнике острые углы дают 90°, в равностороннем каждый угол 60°.",
+ ex:{q:"Углы 40° и 65°, найти третий",a:"180 − 105 = <b>75°</b>"}},
+{g:7,s:"Геометрия",t:"Внешний угол треугольника",f:r`\varphi=\alpha+\beta`,
+ e:"Внешний угол равен сумме двух не смежных с ним внутренних — быстрый способ считать углы.",
+ ex:{q:"Внутренние 50° и 60°",a:"Внешний = <b>110°</b>"}},
+{g:7,s:"Геометрия",t:"Неравенство треугольника",f:r`|b-c|<a<b+c`,
+ e:"Любая сторона меньше суммы двух других. Проверка «существует ли треугольник».",
+ ex:{q:"Стороны 2, 3, 6?",a:"2+3 = 5 < 6 → треугольника <b>не существует</b>"}},
+{g:7,s:"Геометрия",t:"Сумма углов многоугольника",f:r`S=180^\circ(n-2)`,
+ e:"Многоугольник разбивается на (n−2) треугольника. У правильного каждый угол = 180°(n−2)/n.",
+ ex:{q:"Пятиугольник",a:"180·3 = <b>540°</b>"}},
+
+/* ---------- ГЕОМЕТРИЯ 8 ---------- */
+{g:8,s:"Геометрия",t:"Теорема Пифагора",f:r`c^2=a^2+b^2`,
+ e:"Только для прямоугольного треугольника; c — гипотенуза (напротив прямого угла). Обратная теорема доказывает прямой угол.",
+ ex:{q:"Катеты 6 и 8",a:"c = √(36+64) = <b>10</b>"}},
+{g:8,s:"Геометрия",t:"Площадь треугольника",f:r`S=\frac12 a h_a`,
+ e:"Половина произведения стороны на высоту к ней. Для прямоугольного — половина произведения катетов.",
+ ex:{q:"a=10, h=6",a:"S = <b>30</b>"}},
+{g:8,s:"Геометрия",t:"Площадь параллелограмма и ромба",f:r`S=ah=ab\sin\alpha;\quad S_{ромба}=\frac{d_1d_2}{2}`,
+ e:"Высота — перпендикуляр к стороне, не боковая сторона. У ромба удобнее считать через диагонали.",
+ ex:{q:"Диагонали ромба 6 и 8",a:"S = 48/2 = <b>24</b>"}},
+{g:8,s:"Геометрия",t:"Площадь трапеции",f:r`S=\frac{a+b}{2}\,h`,
+ e:"Полусумма оснований на высоту. Средняя линия равна (a+b)/2.",
+ ex:{q:"a=5, b=9, h=4",a:"S = 7·4 = <b>28</b>"}},
+{g:8,s:"Геометрия",t:"Подобные треугольники",f:r`\frac{a_1}{a_2}=\frac{b_1}{b_2}=k,\quad \frac{S_1}{S_2}=k^2`,
+ e:"У подобных фигур стороны в k раз, а площади — в k² раз. Признаки: по двум углам, по двум сторонам и углу, по трём сторонам.",
+ ex:{q:"k = 3, S₁ = 5",a:"S₂ = 5·9 = <b>45</b>"}},
+{g:8,s:"Геометрия",t:"Соотношения в прямоугольном треугольнике",f:r`h^2=a_ca_b,\quad a^2=c\cdot a_c`,
+ e:"Высота из прямого угла — среднее геометрическое проекций катетов на гипотенузу.",
+ ex:{q:"Проекции 4 и 9",a:"h = √36 = <b>6</b>"}},
+{g:8,s:"Геометрия",t:"Тригонометрия острого угла",f:r`\sin\alpha=\frac{a}{c},\ \cos\alpha=\frac{b}{c},\ \tan\alpha=\frac{a}{b}`,
+ e:"Синус — противолежащий к гипотенузе, косинус — прилежащий к гипотенузе, тангенс — противолежащий к прилежащему.",
+ ex:{q:"c=10, α=30°, найти катет",a:"a = 10·0,5 = <b>5</b>"}},
+
+/* ---------- ГЕОМЕТРИЯ 9 ---------- */
+{g:9,s:"Геометрия",t:"Теорема синусов",f:r`\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R`,
+ e:"Применяется, когда известны сторона и два угла (или две стороны и угол напротив одной из них).",
+ ex:{q:"a=6, A=30°, найти R",a:"2R = 6/0,5 = 12 → <b>R = 6</b>"}},
+{g:9,s:"Геометрия",t:"Теорема косинусов",f:r`c^2=a^2+b^2-2ab\cos C`,
+ e:"Обобщение Пифагора: при C = 90° последний член исчезает. Нужна, когда даны две стороны и угол между ними.",
+ ex:{q:"a=3, b=5, C=60°",a:"c² = 9+25−15 = 19 → c = <b>√19</b>"}},
+{g:9,s:"Геометрия",t:"Площадь через синус",f:r`S=\frac12 ab\sin C`,
+ e:"Половина произведения двух сторон на синус угла между ними — самая универсальная формула площади.",
+ ex:{q:"a=4, b=6, C=30°",a:"S = ½·24·0,5 = <b>6</b>"}},
+{g:9,s:"Геометрия",t:"Окружность: длина и площадь",f:r`C=2\pi R,\quad S=\pi R^2`,
+ e:"Диаметр d = 2R, поэтому C = πd. Площадь растёт как квадрат радиуса.",
+ ex:{q:"R = 3",a:"C = 6π ≈ 18,8; S = 9π ≈ 28,3"}},
+{g:9,s:"Геометрия",t:"Дуга и сектор",f:r`\ell=\frac{\pi R n}{180},\quad S=\frac{\pi R^2 n}{360}`,
+ e:"n — градусная мера дуги. Берём соответствующую долю от полной окружности.",
+ ex:{q:"R=6, n=60°",a:"ℓ = 2π; S = 6π"}},
+{g:9,s:"Геометрия",t:"Вписанный угол",f:r`\angle_{впис}=\frac12\angle_{центр}`,
+ e:"Вписанный угол вдвое меньше центрального, опирающегося на ту же дугу. Угол, опирающийся на диаметр, = 90°.",
+ ex:{q:"Центральный 80°",a:"Вписанный = <b>40°</b>"}},
+{g:9,s:"Геометрия",t:"Уравнение окружности",f:r`(x-a)^2+(y-b)^2=R^2`,
+ e:"Центр (a; b), радиус R. Если центр в начале координат: x² + y² = R².",
+ ex:{q:"Центр (2;−1), R=3",a:"(x−2)² + (y+1)² = 9"}},
+{g:9,s:"Геометрия",t:"Векторы: длина и координаты",f:r`\vec{AB}=(x_2-x_1;\,y_2-y_1),\quad |\vec a|=\sqrt{x^2+y^2}`,
+ e:"Координаты вектора — «конец минус начало». Скалярное произведение: a·b = x₁x₂ + y₁y₂ = |a||b|cos φ.",
+ ex:{q:"A(1;1), B(4;5)",a:"AB = (3;4), |AB| = <b>5</b>"}},
+
+/* ---------- ФИЗИКА 7 ---------- */
+{g:7,s:"Физика",t:"Скорость",f:r`v=\frac st`,
+ e:"Средняя скорость = весь путь / всё время (не среднее скоростей!). Единицы: 1 м/с = 3,6 км/ч.",
+ ex:{q:"120 км за 2 ч",a:"v = <b>60 км/ч</b>"}},
+{g:7,s:"Физика",t:"Плотность",f:r`\rho=\frac mV`,
+ e:"Масса единицы объёма, характеристика вещества. Вода — 1000 кг/м³ = 1 г/см³.",
+ ex:{q:"m = 200 г, V = 25 см³",a:"ρ = <b>8 г/см³</b> (сталь)"}},
+{g:7,s:"Физика",t:"Сила тяжести и вес",f:r`F=mg,\quad g\approx9,8\ \tfrac{Н}{кг}`,
+ e:"Масса в кг, сила в ньютонах. В расчётах часто берут g ≈ 10 Н/кг.",
+ ex:{q:"m = 5 кг",a:"F = 50 Н"}},
+{g:7,s:"Физика",t:"Давление тела",f:r`p=\frac FS`,
+ e:"Чем меньше площадь опоры, тем больше давление (лыжи против каблука). Паскаль = Н/м².",
+ ex:{q:"F=200 Н, S=0,5 м²",a:"p = <b>400 Па</b>"}},
+{g:7,s:"Физика",t:"Давление жидкости",f:r`p=\rho g h`,
+ e:"Зависит только от плотности и глубины, а не от формы сосуда.",
+ ex:{q:"Вода, h = 2 м",a:"p = 1000·10·2 = <b>20 000 Па</b>"}},
+{g:7,s:"Физика",t:"Сила Архимеда",f:r`F_A=\rho_ж g V_{погр}`,
+ e:"Берётся плотность ЖИДКОСТИ и объём погружённой части. Тело плавает, если F_A ≥ mg.",
+ ex:{q:"V = 0,002 м³ в воде",a:"F_A = 1000·10·0,002 = <b>20 Н</b>"}},
+{g:7,s:"Физика",t:"Работа и мощность",f:r`A=Fs,\quad N=\frac At`,
+ e:"Работа считается, только если есть перемещение вдоль силы. Джоуль = Н·м, ватт = Дж/с.",
+ ex:{q:"F=50 Н, s=4 м, t=10 с",a:"A = 200 Дж, N = <b>20 Вт</b>"}},
+{g:7,s:"Физика",t:"Правило рычага и КПД",f:r`F_1\ell_1=F_2\ell_2,\quad \eta=\frac{A_п}{A_з}\cdot100\%`,
+ e:"Рычаг в равновесии, когда моменты равны. КПД всегда меньше 100 % из-за трения.",
+ ex:{q:"F₁=10 Н, ℓ₁=3 м, ℓ₂=0,5 м",a:"F₂ = 30/0,5 = <b>60 Н</b>"}},
+
+/* ---------- ФИЗИКА 8 ---------- */
+{g:8,s:"Физика",t:"Количество теплоты (нагревание)",f:r`Q=cm\Delta t`,
+ e:"c — удельная теплоёмкость (у воды 4200 Дж/(кг·°C)). Δt — разность температур, при остывании Q отдаётся.",
+ ex:{q:"2 кг воды на 30 °C",a:"Q = 4200·2·30 = <b>252 кДж</b>"}},
+{g:8,s:"Физика",t:"Плавление и парообразование",f:r`Q=\lambda m,\quad Q=Lm`,
+ e:"Во время плавления/кипения температура не меняется — вся энергия идёт на смену состояния.",
+ ex:{q:"Расплавить 0,5 кг льда (λ=3,4·10⁵)",a:"Q = <b>170 кДж</b>"}},
+{g:8,s:"Физика",t:"Сгорание топлива",f:r`Q=qm`,
+ e:"q — удельная теплота сгорания. Обычно совмещается с КПД нагревателя.",
+ ex:{q:"0,2 кг спирта (q=2,7·10⁷)",a:"Q = <b>5,4 МДж</b>"}},
+{g:8,s:"Физика",t:"Закон Ома",f:r`I=\frac UR`,
+ e:"Сила тока прямо пропорциональна напряжению и обратно — сопротивлению. Единицы: А, В, Ом.",
+ ex:{q:"U=12 В, R=4 Ом",a:"I = <b>3 А</b>"}},
+{g:8,s:"Физика",t:"Сопротивление проводника",f:r`R=\frac{\rho \ell}{S}`,
+ e:"Длиннее и тоньше — больше сопротивление. ρ здесь — удельное сопротивление, не плотность.",
+ ex:{q:"Вдвое длиннее провод",a:"Сопротивление вырастет вдвое"}},
+{g:8,s:"Физика",t:"Соединение проводников",f:r`R_{посл}=R_1+R_2;\quad \frac{1}{R_{пар}}=\frac1{R_1}+\frac1{R_2}`,
+ e:"Последовательно: ток одинаков, напряжения складываются. Параллельно: напряжение одинаково, токи складываются.",
+ ex:{q:"R₁=R₂=6 Ом параллельно",a:"R = <b>3 Ом</b>"}},
+{g:8,s:"Физика",t:"Мощность и работа тока",f:r`P=UI=I^2R,\quad A=UIt`,
+ e:"Отсюда закон Джоуля–Ленца: Q = I²Rt. Бытовое кВт·ч = 3,6 МДж.",
+ ex:{q:"U=220 В, I=2 А",a:"P = <b>440 Вт</b>"}},
+
+/* ---------- ФИЗИКА 9 ---------- */
+{g:9,s:"Физика",t:"Равноускоренное движение: скорость",f:r`v=v_0+at`,
+ e:"a > 0 — ускорение, a < 0 — торможение. При старте с места v = at.",
+ ex:{q:"v₀=0, a=2 м/с², t=5 с",a:"v = <b>10 м/с</b>"}},
+{g:9,s:"Физика",t:"Перемещение при ускорении",f:r`s=v_0t+\frac{at^2}{2}`,
+ e:"Главная формула кинематики. При свободном падении без начальной скорости: h = gt²/2.",
+ ex:{q:"Падение 3 с",a:"h = 10·9/2 = <b>45 м</b>"}},
+{g:9,s:"Физика",t:"Формула без времени",f:r`v^2-v_0^2=2as`,
+ e:"Удобна в задачах на тормозной путь, где время неизвестно.",
+ ex:{q:"v₀=20 м/с, a=−5 м/с²",a:"s = 400/10 = <b>40 м</b>"}},
+{g:9,s:"Физика",t:"Второй закон Ньютона",f:r`\vec F=m\vec a`,
+ e:"Ускорение направлено вдоль равнодействующей всех сил. Решение: рисуем силы → проецируем на оси → складываем.",
+ ex:{q:"F=20 Н, m=4 кг",a:"a = <b>5 м/с²</b>"}},
+{g:9,s:"Физика",t:"Сила трения и упругости",f:r`F_{тр}=\mu N,\quad F_{упр}=kx`,
+ e:"Трение зависит от силы нормального давления, а не от площади. Закон Гука работает при малых деформациях.",
+ ex:{q:"k=200 Н/м, x=0,05 м",a:"F = <b>10 Н</b>"}},
+{g:9,s:"Физика",t:"Движение по окружности",f:r`a=\frac{v^2}{R},\quad v=\frac{2\pi R}{T}`,
+ e:"Ускорение направлено к центру, даже если модуль скорости постоянен. T — период, ν = 1/T.",
+ ex:{q:"v=10 м/с, R=20 м",a:"a = <b>5 м/с²</b>"}},
+{g:9,s:"Физика",t:"Импульс и его сохранение",f:r`p=mv,\quad m_1v_1+m_2v_2=\text{const}`,
+ e:"В замкнутой системе суммарный импульс не меняется. Векторная величина — учитывайте знаки направлений.",
+ ex:{q:"2 кг·5 м/с сталкивается с покоящимся 3 кг, слипаются",a:"v = 10/5 = <b>2 м/с</b>"}},
+{g:9,s:"Физика",t:"Механическая энергия",f:r`E_k=\frac{mv^2}{2},\quad E_p=mgh`,
+ e:"Сумма E_k + E_p сохраняется, если нет трения. Работа равна изменению энергии.",
+ ex:{q:"Падение с 5 м",a:"v = √(2·10·5) = <b>10 м/с</b>"}},
+{g:9,s:"Физика",t:"Маятники",f:r`T=2\pi\sqrt{\frac{\ell}{g}},\quad T=2\pi\sqrt{\frac{m}{k}}`,
+ e:"Период нитяного маятника не зависит от массы, только от длины и g.",
+ ex:{q:"ℓ = 1 м",a:"T ≈ 2 с"}},
+{g:9,s:"Физика",t:"Волны",f:r`\lambda=vT=\frac{v}{\nu}`,
+ e:"Длина волны — расстояние, пройденное за один период. Скорость звука в воздухе ≈ 340 м/с.",
+ ex:{q:"ν = 170 Гц, v = 340 м/с",a:"λ = <b>2 м</b>"}}
+];
+
+/* ====================== ЛОГИКА ====================== */
+const state = {q:"", grade:new Set(), subject:new Set(), onlyNew:false};
+const done = new Set(JSON.parse(localStorage.getItem("done7-9") || "[]"));
+const key = d => d.s + "|" + d.t;
+const save = () => localStorage.setItem("done7-9", JSON.stringify([...done]));
+
+const grid = document.getElementById("grid");
+const stats = document.getElementById("stats");
+const empty = document.getElementById("empty");
+
+function match(d){
+  if (state.grade.size && !state.grade.has(String(d.g))) return false;
+  if (state.subject.size && !state.subject.has(d.s)) return false;
+  if (state.onlyNew && done.has(key(d))) return false;
+  const q = state.q.trim().toLowerCase();
+  if (!q) return true;
+  return (d.t + " " + d.e + " " + d.f + " " + d.s + " " + (d.ex?.q||"")).toLowerCase().includes(q);
+}
+
+function render(){
+  const list = DATA.filter(match);
+  grid.innerHTML = "";
+  empty.hidden = list.length > 0;
+
+  list.forEach(d => {
+    const isDone = done.has(key(d));
+    const card = document.createElement("article");
+    card.className = "card" + (isDone ? " done" : "");
+    card.innerHTML = `
+      <div class="tagline">
+        <span class="tag g">${d.g} класс</span>
+        <span class="tag">${d.s}</span>
+      </div>
+      <h3>${d.t}</h3>
+      <div class="formula" data-tex="${encodeURIComponent(d.f)}"></div>
+      <p class="explain">${d.e}</p>
+      ${d.ex ? `<details><summary>Пример: ${d.ex.q}</summary><p>${d.ex.a}</p></details>` : ""}
+      <div class="foot">
+        <span class="tag">${isDone ? "изучено" : "к изучению"}</span>
+        <button class="mark ${isDone ? "on" : ""}">${isDone ? "✓ Изучено" : "Отметить изученным"}</button>
+      </div>`;
+    card.querySelector(".mark").onclick = () => {
+      isDone ? done.delete(key(d)) : done.add(key(d));
+      save(); render();
+    };
+    grid.appendChild(card);
+  });
+
+  typeset();
+  stats.textContent = `Показано ${list.length} из ${DATA.length} формул · изучено ${done.size}`;
+}
+
+function typeset(){
+  document.querySelectorAll(".formula").forEach(el => {
+    const tex = decodeURIComponent(el.dataset.tex);
+    if (window.katex){
+      try { katex.render(tex, el, {throwOnError:false, displayMode:true}); return; }
+      catch(e){}
+    }
+    el.classList.add("raw");
+    el.textContent = tex;               // запасной вариант без интернета
+  });
+}
+
+/* Фильтры */
+document.querySelectorAll(".chip[data-f]").forEach(ch => {
+  ch.onclick = () => {
+    const set = state[ch.dataset.f];
+    const on = ch.getAttribute("aria-pressed") === "true";
+    on ? set.delete(ch.dataset.v) : set.add(ch.dataset.v);
+    ch.setAttribute("aria-pressed", String(!on));
+    render();
+  };
+});
+document.getElementById("onlyNew").onclick = e => {
+  state.onlyNew = !state.onlyNew;
+  e.target.setAttribute("aria-pressed", String(state.onlyNew));
+  render();
+};
+document.getElementById("q").oninput = e => { state.q = e.target.value; render(); };
+
+/* Тема */
+const themeBtn = document.getElementById("theme");
+if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+themeBtn.onclick = () => {
+  const light = document.documentElement.dataset.theme === "light";
+  document.documentElement.dataset.theme = light ? "" : "light";
+  localStorage.setItem("theme", light ? "dark" : "light");
+};
+
+window.addEventListener("load", typeset);   // повторный рендер, когда KaTeX догрузился
+render();
+</script>
+</body>
+</html>
