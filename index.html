@@ -56,6 +56,22 @@
   summary{cursor:pointer;font-size:13.5px;color:var(--acc);font-weight:600}
   details p{margin:8px 0 2px;font-size:14px}
   details b{color:var(--warn)}
+  /* --- калькулятор --- */
+  details.calc summary{color:var(--ok)}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 8px}
+  .cf{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--tx2)}
+  .cf input{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;
+    padding:7px 9px;font-size:15px;outline:none;width:100%}
+  .cf input:focus{border-color:var(--ok)}
+  .crow{display:flex;gap:8px}
+  .cbtn{cursor:pointer;border:1px solid var(--ok);background:var(--ok);color:#08130d;font-weight:600;
+    padding:7px 13px;border-radius:8px;font-size:13px}
+  .cbtn.clear{background:transparent;color:var(--tx2);border-color:var(--line);font-weight:400}
+  .cres{margin-top:9px;padding:9px 11px;border-radius:8px;background:var(--card);
+    border:1px solid var(--ok);font-size:15px}
+  .cres.err{border-color:var(--warn);color:var(--warn);font-size:13.5px}
+  .cstep{display:block;margin-top:4px;font-size:12.5px;color:var(--tx2);font-weight:400}
+  .chint{margin:8px 0 0;font-size:12px;color:var(--tx2)}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
   .mark{cursor:pointer;font-size:12.5px;color:var(--tx2);background:transparent;border:1px solid var(--line);
     padding:5px 9px;border-radius:8px}
@@ -266,7 +282,22 @@ const DATA = [
 /* ---------- ФИЗИКА 7 ---------- */
 {g:7,s:"Физика",t:"Скорость",f:r`v=\frac st`,
  e:"Средняя скорость = весь путь / всё время (не среднее скоростей!). Единицы: 1 м/с = 3,6 км/ч.",
- ex:{q:"120 км за 2 ч",a:"v = <b>60 км/ч</b>"}},
+ ex:{q:"120 км за 2 ч",a:"v = <b>60 км/ч</b>"},
+ calc:{
+   title:"Калькулятор: s = v · t",
+   fields:[{k:"s",l:"Путь s",u:"м"},{k:"v",l:"Скорость v",u:"м/с"},{k:"t",l:"Время t",u:"с"}],
+   solve:(x,find)=>{
+     const neg = ["s","v","t"].some(k => x[k] !== null && x[k] < 0);
+     const note = neg ? " Обратите внимание: отрицательные путь, скорость или время в задачах 7 класса не встречаются." : "";
+     if (find === "s") return {ok:true, val:`s = ${fmtNum(x.v*x.t)} м`, step:`s = v · t = ${x.v} · ${x.t}` + note};
+     if (find === "v"){
+       if (x.t === 0) return {ok:false, val:"Время равно нулю — делить на ноль нельзя. Укажите t > 0."};
+       return {ok:true, val:`v = ${fmtNum(x.s/x.t)} м/с`, step:`v = s / t = ${x.s} / ${x.t}` + note};
+     }
+     if (x.v === 0) return {ok:false, val:"Скорость равна нулю — тело не движется, время из этой формулы не найти."};
+     return {ok:true, val:`t = ${fmtNum(x.s/x.v)} с`, step:`t = s / v = ${x.s} / ${x.v}` + note};
+   }
+ }},
 {g:7,s:"Физика",t:"Плотность",f:r`\rho=\frac mV`,
  e:"Масса единицы объёма, характеристика вещества. Вода — 1000 кг/м³ = 1 г/см³.",
  ex:{q:"m = 200 г, V = 25 см³",a:"ρ = <b>8 г/см³</b> (сталь)"}},
@@ -351,6 +382,20 @@ const done = new Set(JSON.parse(localStorage.getItem("done7-9") || "[]"));
 const key = d => d.s + "|" + d.t;
 const save = () => localStorage.setItem("done7-9", JSON.stringify([...done]));
 
+/* Аккуратное число: без «0.30000000000000004» и без длинных хвостов */
+function fmtNum(n){
+  if (!Number.isFinite(n)) return "—";
+  const a = Math.abs(n);
+  if (a !== 0 && (a >= 1e7 || a < 1e-4)){
+    const [m, e] = n.toExponential(2).split("e");
+    const sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+    const exp = (e[0] === "-" ? "⁻" : "") + e.replace(/[+-]/, "").split("")
+      .map(c => sup[+c]).join("");
+    return m.replace(".", ",") + " · 10" + exp;
+  }
+  return String(+n.toFixed(4)).replace(".", ",");
+}
+
 const grid = document.getElementById("grid");
 const stats = document.getElementById("stats");
 const empty = document.getElementById("empty");
@@ -382,6 +427,7 @@ function render(){
       <div class="formula" data-tex="${encodeURIComponent(d.f)}"></div>
       <p class="explain">${d.e}</p>
       ${d.ex ? `<details><summary>Пример: ${d.ex.q}</summary><p>${d.ex.a}</p></details>` : ""}
+      ${calcHTML(d)}
       <div class="foot">
         <span class="tag">${isDone ? "изучено" : "к изучению"}</span>
         <button class="mark ${isDone ? "on" : ""}">${isDone ? "✓ Изучено" : "Отметить изученным"}</button>
@@ -390,11 +436,82 @@ function render(){
       isDone ? done.delete(key(d)) : done.add(key(d));
       save(); render();
     };
+    if (d.calc) wireCalc(card.querySelector(".calc"), d);
     grid.appendChild(card);
   });
 
   typeset();
   stats.textContent = `Показано ${list.length} из ${DATA.length} формул · изучено ${done.size}`;
+}
+
+/* ====================== КАЛЬКУЛЯТОР ======================
+   Чтобы добавить его к другой формуле, допишите в карточку поле calc:
+   fields — какие величины, solve(значения, чтоИщем) — как считать.      */
+function calcHTML(d){
+  if (!d.calc) return "";
+  const fields = d.calc.fields.map(x =>
+    `<label class="cf"><span>${x.l}, ${x.u}</span>
+       <input type="text" inputmode="decimal" data-k="${x.k}" placeholder="?" aria-label="${x.l}"></label>`
+  ).join("");
+  return `<details class="calc">
+    <summary>🧮 ${d.calc.title}</summary>
+    <div class="cgrid">${fields}</div>
+    <div class="crow">
+      <button class="cbtn go">Рассчитать</button>
+      <button class="cbtn clear">Очистить</button>
+    </div>
+    <div class="cres" hidden></div>
+    <p class="chint">Заполните два поля, а третье — то, что нужно найти — оставьте пустым.</p>
+  </details>`;
+}
+
+function wireCalc(el, d){
+  const inputs = [...el.querySelectorAll("input")];
+  const res = el.querySelector(".cres");
+  const label = k => (d.calc.fields.find(f => f.k === k) || {l:k}).l;
+
+  /* "12,5" → 12.5; пустое → null; мусор → NaN */
+  const parse = s => {
+    s = (s || "").trim().replace(",", ".");
+    if (!s) return null;
+    const v = Number(s);
+    return Number.isFinite(v) ? v : NaN;
+  };
+
+  const show = (ok, html) => {
+    res.hidden = false;
+    res.className = "cres" + (ok ? "" : " err");
+    res.innerHTML = html;
+  };
+
+  const run = () => {
+    const vals = {};
+    const bad = [];
+    inputs.forEach(i => {
+      const v = parse(i.value);
+      vals[i.dataset.k] = v;
+      if (Number.isNaN(v)) bad.push(label(i.dataset.k));
+    });
+
+    if (bad.length) return show(false,
+      `Не удалось прочитать число в поле «${bad.join("», «")}». Пример правильного ввода: 12,5 или 0.75`);
+
+    const missing = Object.keys(vals).filter(k => vals[k] === null);
+    if (missing.length === 0) return show(false,
+      "Все поля заполнены — непонятно, что искать. Очистите то поле, значение которого нужно вычислить.");
+    if (missing.length > 1) return show(false,
+      `Пустых полей ${missing.length}: «${missing.map(label).join("», «")}». Для расчёта нужно знать две величины из трёх.`);
+
+    const out = d.calc.solve(vals, missing[0]);
+    show(out.ok, out.ok ? `<b>${out.val}</b><span class="cstep">${out.step}</span>` : out.val);
+  };
+
+  el.querySelector(".go").onclick = run;
+  el.querySelector(".clear").onclick = () => {
+    inputs.forEach(i => i.value = "");
+    res.hidden = true;
+  };
+  inputs.forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") run(); }));
 }
 
 function typeset(){
